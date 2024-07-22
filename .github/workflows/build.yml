@@ -27,6 +27,7 @@ jobs:
           curl -o - -fsSL https://archive.openwrt.org/releases/${VERSION}/targets/${ARCH//-//}/openwrt-sdk-${VERSION}-${ARCH}_gcc-12.3.0_musl.Linux-x86_64.tar.xz | tar -xJ
           cd openwrt-sdk*
           ./scripts/feeds update -a
+          ./scripts/feeds install -a
           git clone https://github.com/vernesong/OpenClash.git package/luci-app-openclash
       - name: compile
         uses: nick-fields/retry@v2
